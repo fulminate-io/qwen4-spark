@@ -1,0 +1,139 @@
+--- a/vllm/models/qwen4_exp/nvidia/hyperconnection.py
++++ b/vllm/models/qwen4_exp/nvidia/hyperconnection.py
+@@ -29,7 +29,9 @@
+ from vllm.model_executor.layers.linear import (
+     MergedColumnParallelLinear,
+     ReplicatedLinear,
++    UnquantizedLinearMethod,
+ )
++from vllm.model_executor.layers.quantization import QuantizationConfig
+ from vllm.model_executor.models.utils import maybe_prefix
+ from vllm.platforms import current_platform
+ 
+@@ -82,6 +84,7 @@
+         config: HyperConnectionConfig,
+         use_combine: bool = True,
+         prefix: str = "",
++        quant_config: QuantizationConfig | None = None,
+     ) -> None:
+         super().__init__()
+         self.config = config
+@@ -114,30 +117,37 @@
+                 padding_size=self.pad_size,
+                 bias=False,
+                 params_dtype=config.params_dtype,
+-                quant_config=None,
++                quant_config=quant_config,
+                 prefix=maybe_prefix(prefix, "input_mix_weight_down_block_inject"),
+                 return_bias=False,
+                 disable_tp=True,
+             )
+-            weight = self.input_mix_weight_down_block_inject.weight
+-            self._use_hc_down_silu = (
+-                weight.shape[1] % 8 == 0
+-                and weight.dtype == torch.bfloat16
+-                and current_platform.has_device_capability(90)
+-            )
+-            self._use_hc_down_silu_sm100 = (
+-                not envs.VLLM_BATCH_INVARIANT
+-                and hc_down_silu_sm100_supported(weight, self.hc_lowrank, self.hc_count)
+-            )
+-            self._use_hc_down_silu_triton = (
+-                not envs.VLLM_BATCH_INVARIANT
+-                and current_platform.is_device_capability_family(80)
+-                and weight.shape[1] % 1024 == 0  # BLOCK_K 128 x split-K 8
+-            )
+-            # Measured on A100, A10, L40S, L4 and RTX 3080: the Triton path is
+-            # never slower than Linear + hc_silu up to these M, and cuBLAS wins
+-            # at most M above them on the datacenter GPUs.
+-            self._hc_down_triton_max_m = 32 if weight.shape[1] > 8192 else 64
++            is_unquant_down = isinstance(
++                self.input_mix_weight_down_block_inject.quant_method,
++                UnquantizedLinearMethod,
++            )
++            if is_unquant_down:
++                weight = self.input_mix_weight_down_block_inject.weight
++                self._use_hc_down_silu = (
++                    weight.shape[1] % 8 == 0
++                    and weight.dtype == torch.bfloat16
++                    and current_platform.has_device_capability(90)
++                )
++                self._use_hc_down_silu_sm100 = (
++                    not envs.VLLM_BATCH_INVARIANT
++                    and hc_down_silu_sm100_supported(weight, self.hc_lowrank, self.hc_count)
++                )
++                self._use_hc_down_silu_triton = (
++                    not envs.VLLM_BATCH_INVARIANT
++                    and current_platform.is_device_capability_family(80)
++                    and weight.shape[1] % 1024 == 0
++                )
++                self._hc_down_triton_max_m = 32 if weight.shape[1] > 8192 else 64
++            else:
++                self._use_hc_down_silu = False
++                self._use_hc_down_silu_sm100 = False
++                self._use_hc_down_silu_triton = False
++                self._hc_down_triton_max_m = 0
+         else:
+             self._use_hc_down_silu_sm100 = False
+             self.input_mix_weight_down = ReplicatedLinear(
+@@ -145,7 +155,7 @@
+                 self.hc_lowrank,
+                 bias=False,
+                 params_dtype=config.params_dtype,
+-                quant_config=None,
++                quant_config=quant_config,
+                 prefix=maybe_prefix(prefix, "input_mix_weight_down"),
+                 return_bias=False,
+             )
+@@ -154,21 +164,30 @@
+             self.hyper_hidden_size,
+             bias=False,
+             params_dtype=config.params_dtype,
+-            quant_config=None,
++            quant_config=quant_config,
+             prefix=maybe_prefix(prefix, "input_mix_weight_up"),
+             return_bias=False,
+         )
+-        w_up = self.input_mix_weight_up.weight
++        is_unquant_up = isinstance(
++            self.input_mix_weight_up.quant_method,
++            UnquantizedLinearMethod,
++        )
+         batch_invariant = envs.VLLM_BATCH_INVARIANT
+-        self._use_hc_up_gate_mix_small_m = not batch_invariant and (
+-            hc_up_gate_mix_small_m_supported(w_up, self.hc_count)
+-        )
+-        self._use_hc_up_gate_mix_tcgen05 = not batch_invariant and (
+-            hc_up_gate_mix_tcgen05_supported(w_up, self.hc_count)
+-        )
+-        self._use_hc_up_gate_mix_triton = not batch_invariant and (
+-            hc_up_gate_mix_triton_supported(w_up, self.hc_count)
+-        )
++        if is_unquant_up:
++            w_up = self.input_mix_weight_up.weight
++            self._use_hc_up_gate_mix_small_m = not batch_invariant and (
++                hc_up_gate_mix_small_m_supported(w_up, self.hc_count)
++            )
++            self._use_hc_up_gate_mix_tcgen05 = not batch_invariant and (
++                hc_up_gate_mix_tcgen05_supported(w_up, self.hc_count)
++            )
++            self._use_hc_up_gate_mix_triton = not batch_invariant and (
++                hc_up_gate_mix_triton_supported(w_up, self.hc_count)
++            )
++        else:
++            self._use_hc_up_gate_mix_small_m = False
++            self._use_hc_up_gate_mix_tcgen05 = False
++            self._use_hc_up_gate_mix_triton = False
+         self._sm100_down_min_m = SM100_DOWN_MIN_M.get(
+             (self.hidden_size, self.hc_lowrank), 9
+         )
+@@ -235,6 +254,9 @@
+ 
+     def _up_gate_mix(self, lowrank: torch.Tensor, xn: torch.Tensor) -> torch.Tensor:
+         """Up projection, sigmoid gate and gated mean over the HC streams."""
++        if not isinstance(self.input_mix_weight_up.quant_method, UnquantizedLinearMethod):
++            gate = self.input_mix_weight_up(lowrank)  # [M, D]
++            return hc_gate_mix(xn, gate, self.hc_count)
+         num_tokens = xn.shape[0]
+         w_up = self.input_mix_weight_up.weight
+         # LoRA wraps the module after __init__; its delta must not be skipped.

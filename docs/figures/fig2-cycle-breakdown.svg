@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Speculative cycle breakdown: baseline 52.9 ms (20.0 ms MoE, 17.0 ms lm_head, 13.4 ms dense/GDN, 2.5 ms overhead) versus Iteration 25 at 17.1 ms (6.7 ms MoE, 3.8 ms lm_head, 5.2 ms dense/GDN, 1.4 ms overhead)">
+<rect x="0.5" y="0.5" width="759" height="299" rx="10" fill="#05070B" stroke="#1F2937"/>
+<text x="24.0" y="34.0" font-size="16" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="600">Where a speculative decode cycle goes on 273 GB/s LPDDR5x</text>
+<text x="24.0" y="54.0" font-size="12" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">one MTP k=3 cycle (~2.8 accepted tokens): estimated wall-clock budget at baseline (52.9 ms) vs Iteration 25 (17.1 ms)</text>
+<rect x="24" y="72" width="11" height="11" rx="2" fill="#0891B2"/>
+<text x="40.0" y="82.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">routed MoE (40L)</text>
+<rect x="170" y="72" width="11" height="11" rx="2" fill="#DC2626"/>
+<text x="186.0" y="82.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">target + 3x draft lm_head</text>
+<rect x="356" y="72" width="11" height="11" rx="2" fill="#7C3AED"/>
+<text x="372.0" y="82.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">dense + HC + GDN/QSA</text>
+<rect x="542" y="72" width="11" height="11" rx="2" fill="#4B5563"/>
+<text x="558.0" y="82.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">launch &amp; sampling</text>
+<text x="24.0" y="124.0" font-size="12" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="600">Baseline (Iter 0)</text>
+<text x="24.0" y="140.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">52.9 ms  -&gt;  52.95 tok/s</text>
+<rect x="152.0" y="110.0" width="173.0" height="32" rx="3" fill="#0891B2"/>
+<text x="239.3" y="130.0" font-size="10" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="600">20.0ms</text>
+<rect x="326.5" y="110.0" width="146.9" height="32" rx="3" fill="#DC2626"/>
+<text x="400.7" y="130.0" font-size="10" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="600">17.0ms</text>
+<rect x="474.9" y="110.0" width="115.4" height="32" rx="3" fill="#7C3AED"/>
+<text x="533.4" y="130.0" font-size="10" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="600">13.4ms</text>
+<rect x="591.9" y="110.0" width="20.3" height="32" rx="3" fill="#4B5563"/>
+<text x="24.0" y="196.0" font-size="12" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="600">Iter 25 (Final)</text>
+<text x="24.0" y="212.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">17.1 ms  -&gt;  166.16 tok/s</text>
+<rect x="152.0" y="182.0" width="57.0" height="32" rx="3" fill="#0891B2"/>
+<text x="181.2" y="202.0" font-size="10" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="600">6.7ms</text>
+<rect x="210.5" y="182.0" width="31.7" height="32" rx="3" fill="#DC2626"/>
+<text x="227.1" y="202.0" font-size="10" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="600">3.8ms</text>
+<rect x="243.6" y="182.0" width="43.9" height="32" rx="3" fill="#7C3AED"/>
+<text x="266.3" y="202.0" font-size="10" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="600">5.2ms</text>
+<rect x="289.0" y="182.0" width="10.7" height="32" rx="3" fill="#4B5563"/>
+<line x1="152.0" y1="226" x2="152.0" y2="232" stroke="#9CA3AF" stroke-width="1"/>
+<text x="152.0" y="246.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">0 ms</text>
+<line x1="239.3" y1="226" x2="239.3" y2="232" stroke="#9CA3AF" stroke-width="1"/>
+<text x="239.3" y="246.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">10 ms</text>
+<line x1="326.5" y1="226" x2="326.5" y2="232" stroke="#9CA3AF" stroke-width="1"/>
+<text x="326.5" y="246.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">20 ms</text>
+<line x1="413.8" y1="226" x2="413.8" y2="232" stroke="#9CA3AF" stroke-width="1"/>
+<text x="413.8" y="246.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">30 ms</text>
+<line x1="501.1" y1="226" x2="501.1" y2="232" stroke="#9CA3AF" stroke-width="1"/>
+<text x="501.1" y="246.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">40 ms</text>
+<line x1="588.4" y1="226" x2="588.4" y2="232" stroke="#9CA3AF" stroke-width="1"/>
+<text x="588.4" y="246.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">50 ms</text>
+<line x1="152.0" y1="226" x2="632.0" y2="226" stroke="#1F2937" stroke-width="1"/>
+<text x="24.0" y="272.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Cycle decomposition from per-layer cold-DRAM microbenchmarks + step timing. Baseline lm_head moved 4.07 GB/cycle (BF16).</text>
+<text x="24.0" y="287.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 25 shrinks loaded weights from 39.77 to 17.79 GiB (-55.3%) and removes ~252 MB/cycle of GDN rollback writes via ReplaySSM.</text>
+</svg>

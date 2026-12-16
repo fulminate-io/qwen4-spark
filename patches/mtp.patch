@@ -1,0 +1,102 @@
+--- a/vllm/models/qwen4_exp/nvidia/mtp.py
++++ b/vllm/models/qwen4_exp/nvidia/mtp.py
+@@ -27,6 +27,9 @@
+ from vllm.model_executor.layers.layernorm import GemmaRMSNorm
+ from vllm.model_executor.layers.linear import ColumnParallelLinear
+ from vllm.model_executor.layers.logits_processor import LogitsProcessor
++import os
++from vllm.model_executor.layers.quantization.online.lm_head import lm_head_quant_method
++from vllm.v1.worker.gpu.sample.greedy_argmax import greedy_argmax
+ from vllm.model_executor.layers.vocab_parallel_embedding import (
+     ParallelLMHead,
+     VocabParallelEmbedding,
+@@ -177,6 +180,11 @@
+     )
+     # VllmConfig post-init derives the target quant config, so restore the
+     # independently resolved draft quant config after replacement.
++    if draft_quant_config is not None and vllm_config.quant_config is not None:
++        online_cfg = getattr(vllm_config.quant_config, "online_quantization_config", None)
++        if online_cfg is not None:
++            import copy
++            draft_quant_config.online_quantization_config = copy.deepcopy(online_cfg)
+     draft_vllm_config.quant_config = draft_quant_config
+     return draft_vllm_config
+ 
+@@ -291,6 +299,7 @@
+             hc_config,
+             use_combine=False,
+             prefix=maybe_prefix(prefix, "hyper_connection_mixer"),
++            quant_config=vllm_config.quant_config,
+         )
+         self.make_empty_intermediate_tensors = make_empty_intermediate_tensors_factory(
+             ["hidden_states"], self.hidden_size * self.hc_count
+@@ -459,7 +468,6 @@
+         "input_mix_weight_down_block_inject": [
+             "input_mix_weight_down",
+             "block_inject_weight",
+-            "_input_mix_padding",
+         ],
+     }
+ 
+@@ -479,6 +487,27 @@
+         self.lm_head: ParallelLMHead | None = None
+ 
+         self.logits_processor = LogitsProcessor(config.vocab_size)
++        short_vocab = int(os.environ.get("QWEN4_DRAFT_SHORT_VOCAB", "65536"))
++        if short_vocab > 0 and short_vocab < config.vocab_size:
++            special_ids = list(range(248044, min(248077, config.vocab_size)))
++            n_bpe = short_vocab - len(special_ids)
++            self._draft_d2t_cpu = torch.tensor(
++                list(range(n_bpe)) + special_ids, dtype=torch.int64, device="cpu"
++            )
++            self.register_buffer(
++                "draft_d2t",
++                torch.empty(short_vocab, dtype=torch.int64),
++                persistent=False,
++            )
++            self.draft_short_lm_head: ParallelLMHead | None = ParallelLMHead(
++                short_vocab,
++                config.hidden_size,
++                quant_method=lm_head_quant_method("nvfp4"),
++                prefix=maybe_prefix(prefix, "draft_short_lm_head"),
++            )
++        else:
++            self._draft_d2t_cpu = None
++            self.draft_short_lm_head = None
+         self.make_empty_intermediate_tensors = (
+             self.model.make_empty_intermediate_tensors
+         )
+@@ -514,11 +543,32 @@
+         )
+         return self.logits_processor(self.lm_head, hidden_states)
+ 
++    def get_top_tokens(
++        self, hidden_states: torch.Tensor, spec_step_idx: int = 0
++    ) -> torch.Tensor:
++        assert self.draft_short_lm_head is not None
++        logits = self.draft_short_lm_head.quant_method.apply(
++            self.draft_short_lm_head, hidden_states
++        )
++        return self.draft_d2t.index_select(0, greedy_argmax(logits))
++
+     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
++        if self.draft_short_lm_head is not None and self._draft_d2t_cpu is not None:
++            self.draft_d2t.copy_(self._draft_d2t_cpu)
++
+         def remap_weight_names():
+             for name, weight in weights:
+                 remapped_name = _remap_mtp_weight_name(name)
+-                if remapped_name is not None and not remapped_name.startswith(
++                if remapped_name is None:
++                    continue
++                if (
++                    remapped_name == "lm_head.weight"
++                    and self.draft_short_lm_head is not None
++                    and self._draft_d2t_cpu is not None
++                ):
++                    idx = self._draft_d2t_cpu.to(weight.device)
++                    yield "draft_short_lm_head.weight", weight.index_select(0, idx)
++                if not remapped_name.startswith(
+                     ("lm_head.", "model.embed_tokens.")
+                 ):
+                     yield remapped_name, weight

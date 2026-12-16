@@ -1,0 +1,25 @@
+# Generated patched files & runtime caches
+patched/
+cache/
+.venv/
+__pycache__/
+*.pyc
+
+# Runtime guard & server logs
+guard-host.csv
+guard-maxc.txt
+guard-trip.txt
+guard.log
+guard.pid
+vllm-load.log
+
+# Local benchmark outputs & generated prompt caches
+benchmarks/prompts_*.json
+benchmarks/baseline_check20.json
+benchmarks/check20_*.json
+benchmarks/graded50_*.json
+benchmarks/last_load.json
+benchmarks/sustained_*.json
+!benchmarks/sustained_baseline.json
+!benchmarks/sustained_final.json
+.DS_Store

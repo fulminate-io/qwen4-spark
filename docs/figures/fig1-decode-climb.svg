@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" role="img" aria-label="Median c=1 decode climb from 52.95 tok/s baseline to 166.16 tok/s at Iteration 25, showing three rejected runs including 168.43 tok/s FP16 ReplaySSM that failed the 49/50 GSM8K gate">
+<rect x="0.5" y="0.5" width="759" height="467" rx="10" fill="#05070B" stroke="#1F2937"/>
+<text x="24.0" y="34.0" font-size="16" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="600">From 52.95 to 166.16 tok/s across 26 iterations</text>
+<text x="24.0" y="54.0" font-size="12" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">median c=1 decode tokens/s over 5 fixed prompts (3 runs each); red bars failed the speed bar or 49/50 GSM8K gate</text>
+<rect x="468" y="68" width="10" height="10" rx="2" fill="#374151"/>
+<text x="483.0" y="77.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">baseline</text>
+<rect x="542" y="68" width="10" height="10" rx="2" fill="#0891B2"/>
+<text x="557.0" y="77.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">kept</text>
+<rect x="596" y="68" width="10" height="10" rx="2" fill="#DC2626"/>
+<text x="611.0" y="77.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">rejected</text>
+<rect x="668" y="68" width="10" height="10" rx="2" fill="#7C3AED"/>
+<text x="683.0" y="77.0" font-size="11" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">final</text>
+<line x1="376.9" y1="88" x2="376.9" y2="412" stroke="#1F2937" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="376.9" y="426.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">50</text>
+<line x1="467.7" y1="88" x2="467.7" y2="412" stroke="#1F2937" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="467.7" y="426.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">100</text>
+<line x1="558.6" y1="88" x2="558.6" y2="412" stroke="#1F2937" stroke-width="1" stroke-dasharray="2,3"/>
+<text x="558.6" y="426.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="middle" font-weight="normal">150</text>
+
+<text x="24.0" y="105.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 0  Baseline (FP8 MoE, BF16 dense/LM)</text>
+<rect x="286.0" y="92.0" width="96.2" height="17" rx="3" fill="#374151"/>
+<text x="390.2" y="105.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">52.95 (1.00x)</text>
+<text x="24.0" y="129.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 1  NVFP4 draft lm_head</text>
+<rect x="286.0" y="116.5" width="123.3" height="17" rx="3" fill="#0891B2"/>
+<text x="417.3" y="129.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">67.84 (1.28x)</text>
+<text x="24.0" y="154.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 4  Online MXFP4 MoE + FP8 PLE</text>
+<rect x="286.0" y="141.0" width="153.2" height="17" rx="3" fill="#0891B2"/>
+<text x="447.2" y="154.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">84.29 (1.59x)</text>
+<text x="24.0" y="178.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 5  Online NVFP4 dense linears</text>
+<rect x="286.0" y="165.5" width="197.5" height="17" rx="3" fill="#0891B2"/>
+<text x="491.5" y="178.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">108.66 (2.05x)</text>
+<text x="24.0" y="203.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 11 FP8 self_attn + NVFP4 target lm_head</text>
+<rect x="286.0" y="190.0" width="232.6" height="17" rx="3" fill="#0891B2"/>
+<text x="526.6" y="203.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">128.01 (2.42x)</text>
+<text x="24.0" y="227.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 13 Selective HC up-mix NVFP4 (BF16 down)</text>
+<rect x="286.0" y="214.5" width="245.6" height="17" rx="3" fill="#0891B2"/>
+<text x="539.6" y="227.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">135.13 (2.55x)</text>
+<text x="24.0" y="252.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 14 64K BPE shortlist NVFP4 draft head</text>
+<rect x="286.0" y="239.0" width="273.2" height="17" rx="3" fill="#0891B2"/>
+<text x="567.2" y="252.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">150.36 (2.84x)</text>
+<text x="24.0" y="276.5" font-size="11" fill="#FCA5A5" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 17 DFlash2 k=7 (M=8 MoE fanout) [rej]</text>
+<rect x="286.0" y="263.5" width="207.4" height="17" rx="3" fill="#DC2626"/>
+<text x="501.4" y="276.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">114.11 (rejected: -24%)</text>
+<text x="24.0" y="301.0" font-size="11" fill="#FCA5A5" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 18 Humming u3 asym int-zp MoE [rej]</text>
+<rect x="286.0" y="288.0" width="289.0" height="17" rx="3" fill="#DC2626"/>
+<text x="583.0" y="301.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">159.02 (rejected: 48/50)</text>
+<text x="24.0" y="325.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 19 Humming sym u3 g16 + u4 g32 edge</text>
+<rect x="286.0" y="312.5" width="282.3" height="17" rx="3" fill="#0891B2"/>
+<text x="576.3" y="325.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">155.34 (2.93x)</text>
+<text x="24.0" y="350.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 20 vLLM nightly (2026-12-15, +39% KV)</text>
+<rect x="286.0" y="337.0" width="289.3" height="17" rx="3" fill="#0891B2"/>
+<text x="583.3" y="350.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">159.18 (3.01x)</text>
+<text x="24.0" y="374.5" font-size="11" fill="#FCA5A5" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Iter 24 FP16 ReplaySSM cache [rej]</text>
+<rect x="286.0" y="361.5" width="306.1" height="17" rx="3" fill="#DC2626"/>
+<text x="600.1" y="374.5" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">168.43 (rejected: 48/50)</text>
+<text x="24.0" y="399.0" font-size="11" fill="#E4E4E7" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="600">Iter 25 Lossless FP32 ReplaySSM B=32 (final)</text>
+<rect x="286.0" y="386.0" width="301.9" height="17" rx="3" fill="#7C3AED"/>
+<text x="595.9" y="399.0" font-size="11" fill="#E9D5FF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="600">166.16 (3.14x, 49/50)</text>
+<text x="24.0" y="449.0" font-size="10" fill="#9CA3AF" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' text-anchor="start" font-weight="normal">Source: DGX Spark (GB10, 273 GB/s), Qwen4-35B-A3B-FP8, 2026-12-15. 13 milestones from 26 runs; full 89-run log in results.jsonl.</text>
+</svg>

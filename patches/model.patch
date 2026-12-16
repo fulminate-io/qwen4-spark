@@ -1,0 +1,52 @@
+--- a/vllm/models/qwen4_exp/nvidia/model.py
++++ b/vllm/models/qwen4_exp/nvidia/model.py
+@@ -355,10 +355,12 @@
+         self.attn_hyper_connection = GatedResidual(
+             hc_config,
+             prefix=maybe_prefix(prefix, "attn_hyper_connection"),
++            quant_config=quant_config,
+         )
+         self.mlp_hyper_connection = GatedResidual(
+             hc_config,
+             prefix=maybe_prefix(prefix, "mlp_hyper_connection"),
++            quant_config=quant_config,
+         )
+ 
+     def forward(
+@@ -564,6 +566,7 @@
+                 hc_config,
+                 use_combine=False,
+                 prefix=maybe_prefix(prefix, "hyper_connection_mixer"),
++                quant_config=vllm_config.quant_config,
+             )
+         else:
+             self.hyper_connection_mixer = None
+@@ -827,7 +830,6 @@
+         "input_mix_weight_down_block_inject": [
+             "input_mix_weight_down",
+             "block_inject_weight",
+-            "_input_mix_padding",
+         ],
+     }
+     hf_to_vllm_mapper = WeightsMapper(
+@@ -848,10 +850,11 @@
+         )
+         self.lm_head: ParallelLMHead | PPMissingLayer
+         if get_pp_group().is_last_rank:
++            from vllm.model_executor.layers.quantization.online.lm_head import lm_head_quant_method
+             self.lm_head = ParallelLMHead(
+                 config.vocab_size,
+                 config.hidden_size,
+-                quant_config=self.quant_config,
++                quant_method=lm_head_quant_method("nvfp4"),
+                 prefix=maybe_prefix(prefix, "lm_head"),
+             )
+         else:
+@@ -1078,7 +1081,6 @@
+         "input_mix_weight_down_block_inject": [
+             "input_mix_weight_down",
+             "block_inject_weight",
+-            "_input_mix_padding",
+         ],
+     }
+ 
